@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ruhrabin.github.io/driving-school-3d/sitemap.xml

@@ -1,0 +1,11 @@
+{
+  "name": "Driving School 3D",
+  "short_name": "Driving School",
+  "description": "A free 3D browser driving game that teaches real road rules.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#16130a",
+  "theme_color": "#16130a",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

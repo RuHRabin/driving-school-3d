@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Driving School 3D: Learn to Drive in Your Browser</title>
+<meta name="description" content="Driving School 3D is a free browser driving game built with three.js. Learn real road rules: stop signs, traffic lights, turn signals, school zones and parking, then pass the final driving test.">
+<meta name="keywords" content="driving game, learn to drive, driving school, browser game, three.js game, 3D car game, webgl driving simulator, traffic rules game, driving test practice">
+<meta name="author" content="RuHRabin">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#16130a">
+<link rel="canonical" href="https://ruhrabin.github.io/driving-school-3d/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Driving School 3D: Learn to Drive in Your Browser">
+<meta property="og:description" content="A free 3D driving game that teaches real road rules. Eight lessons, live traffic and a final driving test.">
+<meta property="og:url" content="https://ruhrabin.github.io/driving-school-3d/">
+<meta property="og:image" content="https://ruhrabin.github.io/driving-school-3d/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Driving School 3D: Learn to Drive in Your Browser">
+<meta name="twitter:description" content="A free 3D driving game that teaches real road rules, built with three.js.">
+<meta name="twitter:image" content="https://ruhrabin.github.io/driving-school-3d/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Driving School 3D","description":"A free browser driving game that teaches real road rules with eight lessons and a final driving test.","url":"https://ruhrabin.github.io/driving-school-3d/","genre":["Driving","Simulation","Educational"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","author":{"@type":"Person","name":"RuHRabin"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body class="in-menu">
+<div id="stage"></div>
+
+<div id="loader"><div class="sign-spin"></div><p>Paving the roads…</p></div>
+
+<header id="panel" class="hud glass"><div id="ltitle">Driving School 3D</div><div id="lstep"></div><div id="dots"></div></header>
+<div id="scorebox" class="hud glass"><span>Score</span><b id="score">100</b></div>
+<canvas id="mini" class="hud" aria-hidden="true"></canvas>
+
+<div id="dash" class="hud glass">
+  <span class="blk" id="bl">◀</span>
+  <svg id="speedo" viewBox="0 0 140 140" aria-hidden="true">
+    <path d="M18.0 100.0 A60 60 0 1 1 122.0 100.0" class="arc"/>
+    <g id="ticks"></g>
+    <g id="limmark"><path d="M70 6 l4 -6 h-8z" fill="#ffcc33"/></g>
+    <g id="needle"><line x1="70" y1="78" x2="70" y2="20"/><circle cx="70" cy="70" r="6"/></g>
+    <text x="70" y="104" id="spd" class="spd">0</text>
+    <text x="70" y="118" class="unit">mph</text>
+  </svg>
+  <div class="dside">
+    <div class="limit" id="limit"><small>SPEED<br>LIMIT</small><b id="limv">30</b></div>
+    <div id="gear">P</div>
+  </div>
+  <span class="blk" id="br">▶</span>
+</div>
+<div id="toasts" class="hud" aria-live="polite"></div>
+
+<main id="menu" class="screen show">
+  <div class="card wide">
+    <span class="sign">Learner on board</span>
+    <h1>Driving School 3D</h1>
+    <p>Learn the rules of the road one lesson at a time, then take the final driving test in live traffic. Every mistake comes with a tip on what a real driver should do.</p>
+    <div id="grid"></div>
+    <div class="keys">
+      <span><kbd>↑</kbd><kbd>W</kbd> gas</span>
+      <span><kbd>↓</kbd><kbd>S</kbd><kbd>Space</kbd> brake &amp; reverse</span>
+      <span><kbd>←</kbd><kbd>→</kbd> steer</span>
+      <span><kbd>Q</kbd><kbd>E</kbd> signals</span>
+      <span><kbd>C</kbd> camera</span>
+      <span><kbd>H</kbd> horn</span>
+      <span><kbd>M</kbd> mute</span>
+      <span><kbd>Esc</kbd> pause</span>
+    </div>
+    <div class="row small"><button class="btn" id="qbtn">Graphics: high</button><button class="btn" id="sbtn">Sound: on</button></div>
+  </div>
+</main>
+
+<section id="intro" class="screen"><div class="card">
+  <span class="sign" id="inum">Lesson 1</span>
+  <h2 id="ititle"></h2>
+  <p id="idesc"></p>
+  <ul class="tips" id="itips"></ul>
+  <div class="row"><button class="btn go" id="istart">Start driving</button><button class="btn" id="iback">Back to lessons</button></div>
+</div></section>
+
+<section id="pause" class="screen"><div class="card">
+  <h2>Paused</h2>
+  <div class="row"><button class="btn go" id="presume">Resume</button><button class="btn" id="prestart">Restart</button><button class="btn" id="pmenu">Lessons</button></div>
+</div></section>
+
+<section id="result" class="screen"><div class="card">
+  <span class="sign" id="rsign">Result</span>
+  <h2 id="rtitle"></h2>
+  <div class="big" id="rscore"></div>
+  <div class="stars" id="rstars"></div>
+  <p id="rmsg"></p>
+  <div class="fl" id="rfouls"></div>
+  <div class="row"><button class="btn go" id="rnext">Next lesson</button><button class="btn" id="rretry">Try again</button><button class="btn" id="rmenu">Lessons</button></div>
+</div></section>
+
+<div id="touch">
+  <button class="tb" data-k="left" style="left:16px;bottom:22px" aria-label="Steer left">◀</button>
+  <button class="tb" data-k="right" style="left:104px;bottom:22px" aria-label="Steer right">▶</button>
+  <button class="tb" data-k="down" style="right:104px;bottom:22px" aria-label="Brake">■</button>
+  <button class="tb" data-k="up" style="right:16px;bottom:22px" aria-label="Gas">▲</button>
+  <button class="tb sm" data-press="q" style="left:16px;bottom:114px" aria-label="Left signal">⇦</button>
+  <button class="tb sm" data-press="e" style="left:78px;bottom:114px" aria-label="Right signal">⇨</button>
+  <button class="tb sm" data-press="c" style="right:78px;bottom:114px" aria-label="Camera">◉</button>
+  <button class="tb sm" data-press="pause" style="right:16px;bottom:114px" aria-label="Pause">❚❚</button>
+</div>
+
+<noscript><p class="noscript">Driving School 3D needs JavaScript and WebGL to run.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
