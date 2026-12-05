@@ -2,9 +2,9 @@
 
 **Driving School 3D** is a free, open-source **3D driving game** built with **three.js** that teaches the real rules of the road. Take eight lessons covering gas and brake control, lane keeping, stop signs, traffic lights, turn signals, school zones and parking. Then pass the **final driving test** in live traffic. It runs in any modern web browser and is tuned for **low-end PCs**, laptops, tablets and phones.
 
-**[▶ Play Driving School 3D](https://ruhrabin.github.io/driving-school-3d/)**
+**[▶ Play Driving School 3D](https://ruhrbin.site/driving-school-3d/)**
 
-![Driving School 3D gameplay: a learner car approaching a traffic light in a 3D town](og-image.png)
+![Driving School 3D gameplay: a learner car approaching a traffic light in a 3D town](og-image.jpg)
 
 ## Features
 
@@ -64,7 +64,7 @@ Then open `http://localhost:8080`. Opening `index.html` directly from disk will 
 ```
 index.html          Page shell, HUD, menus, SEO metadata
 style.css           HUD and menu styles
-favicon.svg         Road-sign favicon
+favicon.ico         Road-sign favicon (plus apple-touch-icon.png and icon-192/512.png for the manifest)
 src/main.js         Renderer, game loop, car physics, cameras, effects
 src/world.js        3D town: ground texture, buildings, trees, lamps, signs, traffic lights, sky
 src/models.js       Low-poly car and pedestrian models
