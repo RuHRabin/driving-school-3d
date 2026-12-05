@@ -2,7 +2,7 @@
 
 **Driving School 3D** is a free, open-source **3D driving game** built with **three.js** that teaches the real rules of the road. Take eight lessons covering gas and brake control, lane keeping, stop signs, traffic lights, turn signals, school zones and parking. Then pass the **final driving test** in live traffic. It runs in any modern web browser and is tuned for **low-end PCs**, laptops, tablets and phones.
 
-**[▶ Play Driving School 3D](https://ruhrbin.site/driving-school-3d/)**
+**[▶ Play Driving School 3D](https://ruhrbin.site/driving-school-3d/)** · [Case study](https://ruhrbin.site/projects/driving-school-3d)
 
 ![Driving School 3D gameplay: a learner car approaching a traffic light in a 3D town](og-image.jpg)
 
@@ -21,6 +21,8 @@
 - **Low-end friendly.** Choose high or low graphics: low turns off shadows and antialiasing. The city's buildings are combined into one mesh and the trees are instanced, so there are few draw calls. All sounds are generated in code and textures are drawn by script, so the game downloads very little.
 
 ## Lessons
+
+![Driving School 3D lesson menu listing eight lessons, the final driving test and free drive, over the 3D town](.github/lessons.webp)
 
 | # | Lesson | What you learn |
 |---|--------|----------------|
@@ -99,9 +101,13 @@ Driving School 3D works in recent versions of Chrome, Edge, Firefox and Safari o
 
 Driving School 3D teaches general US-style road rules (driving on the right, mph, right turn on red after a full stop) for learning and fun. It does not replace a licensed driving instructor or your local driver's handbook.
 
+## Author
+
+Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [@RuHRabin](https://x.com/RuHRabin)). Want a 3D game or interactive 3D for your own site? See the [services](https://ruhrbin.site/#services).
+
 ## License
 
-Released under the [MIT License](LICENSE). © 2026 RuHRabin.
+Released under the [MIT License](LICENSE). © 2026 Rakib Ul Hasan Rabin.
 
 ---
 
