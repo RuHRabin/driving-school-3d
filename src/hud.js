@@ -32,15 +32,45 @@ export class Hud {
     return c;
   }
 
+  // the speedometer is drawn on a <canvas> (no SVG): a 140x140 dial scaled 2x for sharp edges
   buildSpeedo() {
-    let html = '';
+    const c = $('speedo');
+    this.sp = c.getContext('2d');
+    this.sp.scale(c.width / 140, c.height / 140);
+    this.drawSpeedo(0, 30);
+    // redraw once the Overpass web font has loaded so the numbers use it
+    document.fonts?.ready.then(() => { this.key = null; this.drawSpeedo(0, 30); });
+  }
+
+  drawSpeedo(mph, limit) {
+    const g = this.sp;
+    if (!g) return;
+    g.clearRect(0, 0, 140, 140);
+    g.lineCap = 'round';
+    // background arc from -120deg to +120deg, over the top
+    g.beginPath(); g.arc(70, 70, 60, 150 * Math.PI / 180, 30 * Math.PI / 180);
+    g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 6; g.stroke();
+    // ticks every 5 mph, numbers every 10
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     for (let m = 0; m <= 60; m += 5) {
       const ang = -120 + m * 4, major = m % 10 === 0;
       const [x1, y1] = polar(ang, major ? 50 : 54), [x2, y2] = polar(ang, 60);
-      html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${major ? 'maj' : 'min'}"/>`;
-      if (major) { const [tx, ty] = polar(ang, 40); html += `<text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}">${m}</text>`; }
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2);
+      g.lineCap = 'butt'; g.strokeStyle = major ? '#fff' : 'rgba(255,255,255,.45)'; g.lineWidth = major ? 2.4 : 1.4; g.stroke();
+      if (major) { const [tx, ty] = polar(ang, 40); g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '700 10px Overpass, sans-serif'; g.fillText(m, tx, ty + 4); }
     }
-    $('ticks').innerHTML = html;
+    // speed-limit marker: a small yellow triangle on the rim
+    g.save(); g.translate(70, 70); g.rotate((-120 + limit * 4) * Math.PI / 180);
+    g.beginPath(); g.moveTo(0, -64); g.lineTo(4, -70); g.lineTo(-4, -70); g.closePath(); g.fillStyle = '#ffcc33'; g.fill();
+    g.restore();
+    // needle
+    g.save(); g.translate(70, 70); g.rotate((-120 + Math.min(62, mph) * 4) * Math.PI / 180);
+    g.beginPath(); g.moveTo(0, 8); g.lineTo(0, -50); g.lineCap = 'round'; g.strokeStyle = '#ff5a36'; g.lineWidth = 3.5; g.stroke();
+    g.beginPath(); g.arc(0, 0, 6, 0, Math.PI * 2); g.fillStyle = '#ff5a36'; g.fill();
+    g.restore();
+    // digital readout
+    g.fillStyle = '#fff'; g.font = '900 26px Overpass, sans-serif'; g.fillText(mph, 70, 104);
+    g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '700 10px Overpass, sans-serif'; g.fillText('mph', 70, 118);
   }
 
   screen(id) {
@@ -58,9 +88,7 @@ export class Hud {
     const key = [o.mph, o.limit, o.gear, o.left, o.right, o.score].join('|');
     if (key === this.key) return;
     this.key = key;
-    $('spd').textContent = o.mph;
-    $('needle').setAttribute('transform', `rotate(${-120 + Math.min(62, o.mph) * 4} 70 70)`);
-    $('limmark').setAttribute('transform', `rotate(${-120 + o.limit * 4} 70 70)`);
+    this.drawSpeedo(o.mph, o.limit);
     $('limv').textContent = o.limit;
     $('limit').classList.toggle('over', o.mph > o.limit + 3);
     $('gear').textContent = o.gear;

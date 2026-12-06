@@ -66,7 +66,7 @@ Then open `http://localhost:8080`. Opening `index.html` directly from disk will 
 ```
 index.html          Page shell, HUD, menus, SEO metadata
 style.css           HUD and menu styles
-favicon.ico         Road-sign favicon (plus apple-touch-icon.png and icon-192/512.png for the manifest)
+favicon.ico         Road-sign favicon (plus apple-touch-icon.png, and icon-192/512.webp for the manifest)
 src/main.js         Renderer, game loop, car physics, cameras, effects
 src/world.js        3D town: ground texture, buildings, trees, lamps, signs, traffic lights, sky
 src/models.js       Low-poly car and pedestrian models
@@ -103,7 +103,7 @@ Driving School 3D teaches general US-style road rules (driving on the right, mph
 
 ## Author
 
-Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [@RuHRabin](https://x.com/RuHRabin)). Want a 3D game or interactive 3D for your own site? See the [services](https://ruhrbin.site/#services).
+Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [GitHub](https://github.com/RuHRabin), [X](https://x.com/RuHRabin)).
 
 ## License
 

@@ -39,15 +39,6 @@ body.in-menu .hud { opacity: 0; }
 
 #dash { left: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 20px; }
 #speedo { width: 136px; height: 136px; }
-#speedo .arc { fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 6; stroke-linecap: round; }
-#speedo .maj { stroke: #fff; stroke-width: 2.4; }
-#speedo .min { stroke: rgba(255, 255, 255, .45); stroke-width: 1.4; }
-#speedo text { fill: rgba(255, 255, 255, .7); font: 700 10px Overpass, sans-serif; text-anchor: middle; }
-#speedo .spd { fill: #fff; font-size: 26px; font-weight: 900; }
-#speedo .unit { font-size: 10px; }
-#needle line { stroke: #ff5a36; stroke-width: 3.5; stroke-linecap: round; }
-#needle circle { fill: #ff5a36; }
-#needle, #limmark { transition: transform .08s linear; }
 .dside { display: grid; gap: 8px; justify-items: center; }
 .limit { background: #fff; color: #111; border: 2px solid #111; outline: 2px solid #fff; border-radius: 6px; width: 50px; text-align: center; padding: 4px 0 2px; line-height: 1.05; }
 .limit small { font-size: 8px; font-weight: 900; display: block; }
